@@ -68,21 +68,12 @@ let currentAccount = null,
 try {
   currentAccount = sessionStorage.getItem("alfa-demo-session-v2");
   accountName =
-    (JSON.parse(localStorage.getItem("alfa-demo-accounts-v2")) || []).find(
+    readAccounts().find(
       (a) => a.email === currentAccount,
     )?.name || "";
   if (!accountName) currentAccount = null;
 } catch {}
-let state;
-try {
-  state = currentAccount
-    ? JSON.parse(
-        localStorage.getItem("alfa-demo-state-v2:" + currentAccount),
-      ) || initial()
-    : initial();
-} catch {
-  state = initial();
-}
+let state = currentAccount ? loadAccountState(currentAccount) : initial();
 let page = "overview",
   selected = null,
   step = 0,
@@ -1180,16 +1171,6 @@ async function animateCheck(id) {
 
 let authMode = "register",
   authBusy = false;
-function readAccounts() {
-  try {
-    return JSON.parse(localStorage.getItem("alfa-demo-accounts-v2")) || [];
-  } catch {
-    return [];
-  }
-}
-function persistAccounts(accounts) {
-  localStorage.setItem("alfa-demo-accounts-v2", JSON.stringify(accounts));
-}
 async function passwordDigest(password, salt) {
   let bytes = new TextEncoder().encode(salt + password);
   let hash = await crypto.subtle.digest("SHA-256", bytes);
@@ -1245,13 +1226,7 @@ async function submitAuth() {
         error("Почта или пароль не совпадают.");
         return;
       }
-      try {
-        state =
-          JSON.parse(localStorage.getItem("alfa-demo-state-v2:" + email)) ||
-          initial();
-      } catch {
-        state = initial();
-      }
+      state = loadAccountState(email);
     }
     currentAccount = email;
     accountName = record.name;

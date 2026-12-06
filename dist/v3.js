@@ -13,27 +13,6 @@ function setText(selector, value) {
   const el = $(selector);
   if (el && el.textContent !== String(value)) el.textContent = value;
 }
-function safeJSON(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-function readAllApplications() {
-  const result = new Map();
-  for (let i = 0; i < localStorage.length; i++) {
-    const key = localStorage.key(i);
-    if (!key.startsWith("alfa-demo-state-v2:")) continue;
-    const d = safeJSON(key, {});
-    for (const app of d.apps || [])
-      result.set(app.id, {
-        ...app,
-        ownerAccount: key.slice("alfa-demo-state-v2:".length),
-      });
-  }
-  return [...result.values()];
-}
 function loadOperatorState() {
   state = {
     ...initial(),

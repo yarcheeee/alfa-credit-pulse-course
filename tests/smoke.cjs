@@ -65,6 +65,7 @@ const ctx = {
   lucide: { createIcons() {} },
 };
 vm.createContext(ctx);
+vm.runInContext(fs.readFileSync("dist/storage.js", "utf8"), ctx);
 vm.runInContext(fs.readFileSync("dist/app.js", "utf8"), ctx);
 vm.runInContext(fs.readFileSync("dist/v3.js", "utf8"), ctx);
 vm.runInContext(fs.readFileSync("dist/products.js", "utf8"), ctx);
