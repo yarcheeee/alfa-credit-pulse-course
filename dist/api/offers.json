@@ -1,0 +1,38 @@
+[
+  {
+    "id": "working",
+    "limit": 30000000
+  },
+  {
+    "id": "equipment",
+    "limit": 150000000
+  },
+  {
+    "id": "line",
+    "limit": 30000000
+  },
+  {
+    "id": "overdraft",
+    "limit": 20000000
+  },
+  {
+    "id": "alfastart",
+    "limit": 1000000
+  },
+  {
+    "id": "lombard",
+    "limit": 150000000
+  },
+  {
+    "id": "line-secured",
+    "limit": 60000000
+  },
+  {
+    "id": "nonrev",
+    "limit": 60000000
+  },
+  {
+    "id": "mortgage",
+    "limit": 150000000
+  }
+]

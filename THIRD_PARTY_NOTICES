@@ -1,0 +1,7 @@
+Raleway — The Raleway Project Authors; SIL Open Font License 1.1. Source https://github.com/theleagueof/raleway and Google Fonts. Bundled four weights with Cyrillic. License: dist/assets/Raleway-OFL.txt.
+Unbounded — The Unbounded Project Authors; SIL Open Font License 1.1. Source https://github.com/googlefonts/Unbounded and Google Fonts. Bundled four weights with Cyrillic. License: dist/assets/Unbounded-OFL.txt.
+Lucide 1.8.0 — Lucide contributors; ISC license, with Feather-derived icons under MIT. Source: https://lucide.dev and https://github.com/lucide-icons/lucide . Locally bundled UMD distribution. See dist/assets/lucide-LICENSE.
+Nginx 1.28.0-alpine — Nginx BSD-like license, Alpine components under their respective licenses. Used only by optional Docker deployment.
+Application uses no LLM, model weights, external datasets, paid API or analytics.
+All company, income, document and application records are synthetic. INN is a demo-length identifier, not an actual verified tax identifier. FNS, BKI, credit checks, scoring, signing and disbursement are simplified local simulators. Financial values on the dashboard come from the local onboarding questionnaire. News items are synthetic editorial recommendations, not retrieved current news.
+Alfa and AlfaHack naming is used to identify a hackathon concept, not to claim official production banking service status.
